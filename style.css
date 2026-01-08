@@ -1,0 +1,267 @@
+/* Reset básico e tipografia */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+}
+
+body { 
+    background-color: #121212; 
+    color: #e0e0e0; 
+    display: flex; 
+    justify-content: center; 
+    min-height: 100vh; 
+    padding-bottom: 90px; /* Espaço para a barra de navegação inferior */
+}
+
+.app-container { 
+    width: 100%; 
+    max-width: 480px; 
+    padding: 20px; 
+}
+
+/* Utilitários de Visibilidade e Animação */
+.view { 
+    display: block; 
+    animation: fadeIn 0.3s ease; 
+}
+
+.hidden { 
+    display: none; 
+}
+
+@keyframes fadeIn { 
+    from { opacity: 0; transform: translateY(10px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+/* Headers */
+header { 
+    text-align: center; 
+    margin-bottom: 20px; 
+}
+
+h1 { 
+    color: #00b09b; 
+    font-size: 1.8rem; 
+}
+
+.subtitle { 
+    color: #888; 
+    font-size: 0.9rem; 
+}
+
+/* Filtro de Mês */
+.filter-group { 
+    display: flex; 
+    justify-content: center; 
+    margin: 15px 0; 
+}
+
+#month-filter { 
+    background-color: #1e1e1e; 
+    color: #00b09b; 
+    border: 1px solid #333; 
+    padding: 10px; 
+    border-radius: 10px; 
+    font-weight: bold; 
+    outline: none; 
+    cursor: pointer;
+}
+
+/* Cartão de Saldo */
+.balance-card { 
+    background: linear-gradient(135deg, #00b09b, #96c93d); 
+    padding: 25px; 
+    border-radius: 20px; 
+    text-align: center; 
+    color: white; 
+    margin-bottom: 25px; 
+    box-shadow: 0 8px 15px rgba(0, 176, 155, 0.3); 
+}
+
+.balance-card p { 
+    font-size: 0.9rem; 
+    opacity: 0.9; 
+}
+
+.balance-card h2 { 
+    font-size: 2.4rem; 
+    margin-top: 5px; 
+    font-weight: 800;
+}
+
+/* Formulários e Inputs */
+.input-group { 
+    background-color: #1e1e1e; 
+    padding: 18px; 
+    border-radius: 15px; 
+    margin-bottom: 20px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+    border: 1px solid #2a2a2a;
+}
+
+label { 
+    font-size: 0.8rem; 
+    color: #aaa; 
+    margin-left: 5px; 
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+input, select { 
+    background-color: #2c2c2c; 
+    border: 1px solid #3d3d3d; 
+    padding: 12px; 
+    border-radius: 10px; 
+    color: white; 
+    font-size: 1rem; 
+    outline: none; 
+    transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: #00b09b;
+}
+
+button { 
+    background-color: #00b09b; 
+    color: white; 
+    border: none; 
+    padding: 14px; 
+    border-radius: 10px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    font-size: 1rem;
+    transition: filter 0.2s;
+}
+
+button:active {
+    filter: brightness(0.8);
+}
+
+/* Listas de Itens */
+.list-header { 
+    margin: 20px 0 10px; 
+    color: #00b09b; 
+    font-weight: bold; 
+    text-transform: uppercase; 
+    font-size: 0.75rem; 
+    letter-spacing: 1.2px; 
+}
+
+.income-list { 
+    list-style: none; 
+}
+
+.income-item { 
+    background-color: #1e1e1e; 
+    padding: 15px; 
+    border-radius: 12px; 
+    margin-bottom: 10px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    border-left: 4px solid #00b09b; 
+    border: 1px solid #2a2a2a;
+    border-left: 4px solid #00b09b;
+}
+
+.income-info h4 {
+    font-size: 1rem;
+    margin-bottom: 2px;
+}
+
+.income-item strong {
+    color: #96c93d;
+    font-size: 1.1rem;
+}
+
+.delete-btn { 
+    background: transparent; 
+    color: #ff4d4d; 
+    padding: 5px 10px; 
+    font-size: 1.2rem; 
+    border: none;
+    cursor: pointer;
+}
+
+/* Contentor do Gráfico */
+.chart-container {
+    width: 100%;
+    margin: 0 auto 25px;
+}
+
+.chart-container canvas {
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+/* Barra de Navegação Inferior */
+.bottom-nav { 
+    position: fixed; 
+    bottom: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 75px; 
+    background-color: #1e1e1e; 
+    display: flex; 
+    justify-content: space-around; 
+    align-items: center; 
+    border-top: 1px solid #333; 
+    z-index: 1000; 
+    padding-bottom: env(safe-area-inset-bottom); /* Suporte para iPhones novos */
+}
+
+.nav-item { 
+    background: none; 
+    border: none;
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 4px; 
+    color: #666; 
+    font-size: 0.75rem; 
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.nav-item span { 
+    font-size: 1.6rem; 
+}
+
+.nav-item.active { 
+    color: #00b09b; 
+}
+
+.nav-item.active span {
+    transform: scale(1.1);
+}
+
+/* Estilos para a aba de Ajustes (Listas menores) */
+#settings-lists small {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+#settings-lists .income-item {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+}
+
+/* Tag da Categoria */
+.category-tag {
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-left: 8px;
+    vertical-align: middle;
+    display: inline-block;
+}
