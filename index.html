@@ -3,21 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Renda Passiva 2.0</title>
+    <title>Renda Passiva Pro</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2933/2933116.png">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-
     <div class="app-container">
-        
         <section id="view-home" class="view active">
             <header>
                 <h1>Minha Renda</h1>
                 <div class="filter-group">
-                    <input type="month" id="month-filter" onchange="updateUI()">
+                    <input type="month" id="month-filter">
                 </div>
             </header>
 
@@ -26,87 +24,67 @@
                 <h2 id="total-display">R$ 0,00</h2>
             </div>
 
-            <div class="input-group">
-                <label for="bank-select">Banco:</label>
-                <select id="bank-select"></select>
-                
-                <label for="category-select">Tipo de Rendimento:</label>
-                <select id="category-select"></select>
+            <div class="goal-card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <label>Meta Mensal: <span id="goal-value">R$ 0,00</span></label>
+                    <button onclick="changeGoal()" class="mini-btn">Ajustar</button>
+                </div>
+                <div class="progress-bar-bg">
+                    <div id="progress-bar-fill"></div>
+                </div>
+                <small id="goal-percent">0% da sua meta</small>
+            </div>
 
-                <input type="number" id="amount" placeholder="Valor recebido (ex: 10.50)" step="0.01">
+            <div class="input-group">
+                <label>Banco:</label>
+                <select id="bank-select"></select>
+                <label>Tipo:</label>
+                <select id="category-select"></select>
+                <input type="number" id="amount" placeholder="Valor R$" step="0.01">
                 <button onclick="addIncome()">+ Registrar Rendimento</button>
             </div>
 
-            <div class="list-header">Lançamentos do Mês</div>
+            <div class="list-header">Lançamentos</div>
             <ul id="income-list" class="income-list"></ul>
         </section>
 
-        <section id="view-banks" class="view hidden">
-            <header>
-                <h1>Configurações</h1>
-            </header>
+        <section id="view-reports" class="view hidden">
+            <header><h1>Relatórios</h1></header>
+            <div class="chart-container">
+                <canvas id="myChart"></canvas>
+            </div>
+            <div class="list-header">Projeção (6 Meses)</div>
+            <div class="chart-container">
+                <canvas id="projectionChart"></canvas>
+            </div>
+            <ul id="report-list" class="income-list"></ul>
+        </section>
 
+        <section id="view-settings" class="view hidden">
+            <header><h1>Ajustes</h1></header>
             <div class="input-group">
                 <label>Novo Banco:</label>
                 <input type="text" id="new-bank-name" placeholder="Ex: Nubank">
                 <button onclick="registerBank()">Salvar Banco</button>
             </div>
-
             <div class="input-group">
-                <label>Novo Tipo de Rendimento:</label>
-                <div style="display: flex; gap: 10px;">
+                <label>Novo Tipo:</label>
+                <div style="display: flex; gap: 5px;">
                     <input type="text" id="new-category-name" placeholder="Ex: Dividendos" style="flex: 1;">
-                    <input type="color" id="new-category-color" value="#00b09b" style="width: 50px; padding: 2px; height: 45px;">
+                    <input type="color" id="new-category-color" value="#00b09b">
                 </div>
                 <button onclick="registerCategory()">Salvar Tipo</button>
             </div>
-
-            <div class="input-group">
-                <label>Backup de Dados:</label>
-                <div style="display: flex; gap: 10px;">
-                    <button onclick="exportData()" style="flex: 1; background-color: #444;">Exportar JSON</button>
-                    <button onclick="document.getElementById('import-file').click()" style="flex: 1; background-color: #444;">Importar JSON</button>
-                </div>
-                <input type="file" id="import-file" hidden onchange="importData(event)">
-            </div>
-
-            <div class="list-header">Gerir Cadastros</div>
-            <div style="display: flex; flex-direction: column; gap: 15px;">
-                <div>
-                    <small style="color: #00b09b;">Bancos:</small>
-                    <ul id="banks-list" class="income-list"></ul>
-                </div>
-                <div>
-                    <small style="color: #00b09b;">Tipos de Rendimento:</small>
-                    <ul id="categories-list" class="income-list"></ul>
-                </div>
-            </div>
+            <button onclick="exportData()" style="width:100%; background:#444; margin-top:10px;">Exportar Backup</button>
         </section>
-
-        <section id="view-reports" class="view hidden">
-            <header>
-                <h1>Relatório</h1>
-            </header>
-            <div class="chart-container" style="background: #1e1e1e; padding: 15px; border-radius: 15px; margin-bottom: 20px;">
-                <canvas id="myChart"></canvas>
-            </div>
-            <ul id="report-list" class="income-list"></ul>
-        </section>
-
     </div>
 
     <nav class="bottom-nav">
-        <button class="nav-item active" onclick="switchTab('view-home', this)">
-            <span>🏠</span><small>Início</small>
-        </button>
-        <button class="nav-item" onclick="switchTab('view-banks', this)">
-            <span>⚙️</span><small>Ajustes</small>
-        </button>
-        <button class="nav-item" onclick="switchTab('view-reports', this)">
-            <span>📊</span><small>Relatório</small>
-        </button>
+        <button class="nav-item active" onclick="switchTab('view-home', this)"><span>🏠</span><small>Início</small></button>
+        <button class="nav-item" onclick="switchTab('view-reports', this)"><span>📊</span><small>Relatórios</small></button>
+        <button class="nav-item" onclick="switchTab('view-settings', this)"><span>⚙️</span><small>Ajustes</small></button>
     </nav>
 
-    <script src="script.js"></script>
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -265,3 +265,8 @@ button:active {
     vertical-align: middle;
     display: inline-block;
 }
+
+.goal-card { background: #1e1e1e; padding: 15px; border-radius: 15px; margin-bottom: 20px; border: 1px solid #333; }
+.progress-bar-bg { background: #333; height: 8px; border-radius: 4px; margin: 10px 0; overflow: hidden; }
+#progress-bar-fill { background: linear-gradient(90deg, #00b09b, #96c93d); height: 100%; width: 0%; transition: width 0.6s cubic-bezier(0.17, 0.67, 0.83, 0.67); }
+.mini-btn { font-size: 0.6rem; padding: 4px 8px; background: #444; }
