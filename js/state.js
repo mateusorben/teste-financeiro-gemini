@@ -5,7 +5,8 @@ export const state = {
         { name: 'Dividendos', color: '#00b09b' },
         { name: 'FIIs', color: '#96c93d' }
     ],
-    goal: parseFloat(localStorage.getItem('passiveIncomeGoal')) || 0
+    goal: parseFloat(localStorage.getItem('passiveIncomeGoal')) || 0,
+    isPro: localStorage.getItem('isProUser') === 'true'
 };
 
 export function saveData() {
@@ -13,4 +14,5 @@ export function saveData() {
     localStorage.setItem('passiveIncomeBanks', JSON.stringify(state.banks));
     localStorage.setItem('passiveIncomeCategories', JSON.stringify(state.categories));
     localStorage.setItem('passiveIncomeGoal', state.goal);
+    localStorage.setItem('isProUser', state.isPro);
 }

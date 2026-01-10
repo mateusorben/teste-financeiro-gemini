@@ -8,6 +8,8 @@
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2933/2933116.png">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
 </head>
 <body>
     <div class="app-container">
@@ -36,9 +38,9 @@
             </div>
 
             <div class="input-group">
-                <label>Banco:</label>
+                <label for="bank-select">Banco:</label>
                 <select id="bank-select"></select>
-                <label>Tipo:</label>
+                <label for="category-select">Tipo:</label>
                 <select id="category-select"></select>
                 <input type="number" id="amount" placeholder="Valor R$" step="0.01">
                 <button onclick="addIncome()">+ Registrar Rendimento</button>
@@ -49,11 +51,16 @@
         </section>
 
         <section id="view-reports" class="view hidden">
-            <header><h1>Relatórios</h1></header>
+            <header>
+                <h1>Relatórios</h1>
+                <button onclick="exportToPDF()" class="mini-btn" style="background:var(--primary); margin-top:10px; width:100%" aria-label="Exportar relatório em PDF">
+                    📄 Exportar PDF (Pro)
+                </button>
+            </header>
             <div class="chart-container">
                 <canvas id="myChart"></canvas>
             </div>
-            <div class="list-header">Projeção (6 Meses)</div>
+            <div class="list-header">Projeção Patrimonial</div>
             <div class="chart-container">
                 <canvas id="projectionChart"></canvas>
             </div>
@@ -62,6 +69,20 @@
 
         <section id="view-settings" class="view hidden">
             <header><h1>Ajustes</h1></header>
+            <div class="input-group">
+                <label>Tema:</label>
+                <button id="theme-toggle" class="theme-toggle">🌗 Alternar Tema</button>
+            </div>
+            
+            <div class="input-group">
+                <label>Backup e Sincronização:</label>
+                <div style="display: flex; gap: 10px;">
+                    <button onclick="exportData()" style="flex: 1; background: #444;">Exportar</button>
+                    <button onclick="document.getElementById('import-file').click()" style="flex: 1; background: #444;">Importar</button>
+                </div>
+                <input type="file" id="import-file" hidden onchange="importData(event)" accept=".json">
+            </div>
+
             <div class="input-group">
                 <label>Novo Banco:</label>
                 <input type="text" id="new-bank-name" placeholder="Ex: Nubank">
@@ -75,7 +96,29 @@
                 </div>
                 <button onclick="registerCategory()">Salvar Tipo</button>
             </div>
-            <button onclick="exportData()" style="width:100%; background:#444; margin-top:10px;">Exportar Backup</button>
+            
+            <div class="list-header">Gestão de Cadastros</div>
+            <ul id="manage-banks" class="income-list" style="margin-bottom:10px"></ul>
+            <ul id="manage-categories" class="income-list"></ul>
+        </section>
+
+        <section id="view-upgrade" class="view hidden">
+            <header>
+                <h1>Planos Pro 🚀</h1>
+            </header>
+            <div class="plan-grid">
+                <div class="plan-item">
+                    <h3>Mensal</h3>
+                    <div class="plan-price">R$ 2,99</div>
+                    <button class="button-buy" onclick="subscribe('mensal')">Assinar</button>
+                </div>
+                <div class="plan-item popular">
+                    <div class="plan-badge">Popular</div>
+                    <h3>Anual</h3>
+                    <div class="plan-price">R$ 29,90</div>
+                    <button class="button-buy" onclick="subscribe('anual')">Assinar</button>
+                </div>
+            </div>
         </section>
     </div>
 
@@ -83,6 +126,7 @@
         <button class="nav-item active" onclick="switchTab('view-home', this)"><span>🏠</span><small>Início</small></button>
         <button class="nav-item" onclick="switchTab('view-reports', this)"><span>📊</span><small>Relatórios</small></button>
         <button class="nav-item" onclick="switchTab('view-settings', this)"><span>⚙️</span><small>Ajustes</small></button>
+        <button class="nav-item" onclick="switchTab('view-upgrade', this)"><span>🚀</span><small>Pro</small></button>
     </nav>
 
     <script type="module" src="js/main.js"></script>
