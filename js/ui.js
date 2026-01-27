@@ -107,24 +107,48 @@ function renderProjection() {
     if(!canvas) return;
     if (charts.projection) charts.projection.destroy();
     
-    // Projeção baseada na média histórica total
-    const totalHistory = state.transactions.reduce((acc, t) => acc + t.amount, 0);
-    const monthsCount = [...new Set(state.transactions.map(t => t.date.substring(0, 7)))].length || 1;
-    const avg = totalHistory / monthsCount || 100;
+    // 1. Agrupar totais por mês/ano
+    const monthlyTotals = {};
+    state.transactions.forEach(t => {
+        const month = t.date.substring(0, 7); // Pega o formato "YYYY-MM"
+        monthlyTotals[month] = (monthlyTotals[month] || 0) + t.amount;
+    });
 
+    // 2. Ordenar os meses cronologicamente e pegar os últimos 6
+    const sortedMonths = Object.keys(monthlyTotals).sort();
+    const lastSixMonths = sortedMonths.slice(-6);
+    const dataValues = lastSixMonths.map(m => monthlyTotals[m]);
+    const labels = lastSixMonths.map(m => {
+        const [year, month] = m.split('-');
+        return `${month}/${year.substring(2)}`; // Formato MM/AA
+    });
+
+    // 3. Renderizar gráfico de barras
     charts.projection = new Chart(canvas, {
-        type: 'line',
+        type: 'bar', // Alterado de 'line' para 'bar'
         data: {
-            labels: ['M+1', 'M+2', 'M+3', 'M+4', 'M+5', 'M+6'],
+            labels: labels.length > 0 ? labels : ['Sem dados'],
             datasets: [{ 
-                label: 'Previsão R$', 
-                data: [avg, avg*1.05, avg*1.11, avg*1.18, avg*1.25, avg*1.33], 
-                borderColor: '#96c93d', 
-                borderDash: [5, 5],
-                tension: 0.3
+                label: 'Total Mensal R$', 
+                data: dataValues.length > 0 ? dataValues : [0], 
+                backgroundColor: '#96c93d',
+                borderRadius: 5
             }]
         },
-        options: { plugins: { legend: { display: false } }, scales: { y: { ticks: { color: '#888' } } } }
+        options: { 
+            plugins: { 
+                legend: { display: false } 
+            }, 
+            scales: { 
+                y: { 
+                    beginAtZero: true,
+                    ticks: { color: '#888' } 
+                },
+                x: {
+                    ticks: { color: '#888' }
+                }
+            } 
+        }
     });
 }
 

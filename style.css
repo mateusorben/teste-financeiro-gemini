@@ -41,8 +41,10 @@
     font-family: var(--font-sans);
 }
 
-html, body {
+html {
     height: 100%;
+    scroll-behavior: smooth;
+    height: -webkit-fill-available;
 }
 
 body {
@@ -51,23 +53,24 @@ body {
     display: flex;
     justify-content: center;
     min-height: 100vh;
-    padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--nav-height) + 40px + env(safe-area-inset-bottom));
     transition: background-color 0.2s, color 0.2s;
+    margin: 0;
 }
 
 .app-container {
     width: 100%;
     max-width: var(--max-width);
-    padding: 20px;
+    padding: 10px;
+    height: auto; 
+    overflow: visible;
 }
 
-/* Utilitários de Visibilidade e Animação */
 .view {
     display: block;
-    animation: fadeIn 0.28s ease both;
+    padding-bottom: 10px;
 }
 
-/* Melhor visual para tela upgrade */
 .plan-card {
     background: rgba(0,0,0,0.03);
     padding: 20px;
